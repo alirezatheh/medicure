@@ -4,7 +4,7 @@ from pathlib import Path
 
 # -- Path setup --------------------------------------------------------
 root = Path(__file__).parent.parent
-sys.path.insert(0, str(root))
+sys.path.insert(0, str(root / 'src'))
 
 
 # -- Project information -----------------------------------------------
@@ -12,9 +12,9 @@ project = 'medicure'
 copyright = '2022-Present, Alireza Hosseini'
 author = 'Alireza Hosseini'
 
-with open(root / 'medicure' / 'version.py') as f:
+with open(root / 'src' / 'medicure' / 'version.py') as f:
     __version__ = re.search(
-        r'__version__\s+=\s+\'(?P<version>.*)\'', f.read()
+        r'__version__\s*=\s*["\'](?P<version>.*)["\']', f.read()
     ).group('version')
     # The short X.Y version.
     version = '.'.join(__version__.split('.')[:2])

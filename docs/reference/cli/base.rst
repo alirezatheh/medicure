@@ -1,2 +1,2 @@
-.. typer:: medicure.cli:app
+.. typer:: medicure.presentation.cli:app
     :prog: medicure

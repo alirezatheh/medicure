@@ -8,6 +8,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Rebuilt `medicure` under `src/medicure/` using Clean Architecture, CQRS handlers, and `inject`-based dependency injection.
+- Added typed domain exceptions (`MedicureError`, `ValidationError`, `TmdbError`, `MediaToolError`, `ConfigError`), immutable track resolution, and `TreatmentResult` return values.
+- Added social preview banner (`docs/assets/social-preview.png`), `pyproject.toml` (`hatchling`), `.python-version` (`3.14`), `CONTRIBUTING.md`, `SECURITY.md`, strict `mypy`, `bandit`, `detect-secrets`, pre-commit hooks, and cross-OS GitHub Actions CI across Python 3.11–3.14 with 100% line and branch coverage.
+
+### Changed
+- Replaced `os.system` string interpolation for `mkvmerge` with safe list-based `subprocess.run(..., shell=False)` argument vectors.
+- Replaced `tmdbsimple` global API key state with an injectable `httpx` TMDB v3 client.
+- Upgraded to native modern Typer `click_type` parameter parsing, removing the `typer_patch` site-packages mutation hack and `rich-click==1.5.2`.
+
+### Fixed
+- Fixed CLI error exit codes that `rich-click` previously masked as exit code `0`.
+- Fixed `save collection-info` persisting `"None"` strings instead of JSON `null` when only one library directory is configured.
+- Stopped mutating caller-supplied `DubbingSupplier` instances during media treatment.
+
+
 ## [0.3.0] - 2023-03-07
 ### Added
 - Added Medicure's documentation

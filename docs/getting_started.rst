@@ -41,13 +41,14 @@ Now we run the following python snippet:
 
 .. code:: python
 
+    import os
     from pathlib import Path
 
     from medicure import Medicure, DubbingSupplier
 
 
     medicure = Medicure(
-        tmdb_api_key='YOUR_TMDB_API_KEY',
+        tmdb_api_key=os.environ['TMDB_API_KEY'],
         tvshows_directory=Path('path/to/tvshows_directory'),
     )
     medicure.treat_media(
