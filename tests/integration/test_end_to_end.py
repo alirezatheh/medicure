@@ -1,6 +1,7 @@
 import http.server
 import json
 import shutil
+import socketserver
 import threading
 from collections.abc import Generator, Sequence
 from pathlib import Path
@@ -71,10 +72,20 @@ class _TmdbStubHandler(http.server.BaseHTTPRequestHandler):
         return None
 
 
+class _FastHTTPServer(http.server.ThreadingHTTPServer):
+    """Local HTTP server that avoids slow reverse DNS lookups on bind."""
+
+    def server_bind(self) -> None:
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = str(host)
+        self.server_port = int(port)
+
+
 @pytest.fixture()
 def tmdb_server_url() -> Generator[str, None, None]:
     """Start a local HTTP server mimicking TMDB v3 endpoints."""
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _TmdbStubHandler)
+    server = _FastHTTPServer(("127.0.0.1", 0), _TmdbStubHandler)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
