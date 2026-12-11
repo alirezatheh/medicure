@@ -17,6 +17,7 @@ def test_subprocess_mkvmerge_executes_and_reports_failures(
 
     service.run(["mkvmerge", "-c", "print('ok')"])
     service.run([sys.executable, "-c", "print('direct')"])
+    service.run(["mkvmerge", "-c", "import sys; sys.exit(1)"])
 
     with pytest.raises(MediaToolError, match="exited with status 2"):
         service.run(

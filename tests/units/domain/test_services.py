@@ -110,8 +110,9 @@ def test_resolve_tracks_and_build_mkvmerge_args() -> None:
     assert resolved.supplier_tracks[2].audio_track_id is None
     assert resolved.supplier_tracks[2].subtitle_track_id == 0
 
+    out_movie = Path("/out/Movie.mkv")
     argv = MediaDomainService.build_media_mkvmerge_args(
-        output_path=Path("/out/Movie.mkv"),
+        output_path=out_movie,
         file_infos=[file_0, file_1, file_2],
         resolved=resolved,
         dubbing_suppliers=suppliers,
@@ -122,7 +123,7 @@ def test_resolve_tracks_and_build_mkvmerge_args() -> None:
     assert argv[:5] == [
         "mkvmerge",
         "-o",
-        "/out/Movie.mkv",
+        str(out_movie),
         "--track-order",
         "0:0,0:1,1:0,0:2,2:0",
     ]
@@ -133,9 +134,11 @@ def test_resolve_tracks_and_build_mkvmerge_args() -> None:
     assert "0:TinyMoviez" in argv
     assert "1:" in argv
 
+    out_sub = Path("/out/Movie.per.mks")
+    in_sub = Path("/movies/sub.srt")
     sub_argv = MediaDomainService.build_subtitle_mkvmerge_args(
-        output_path=Path("/out/Movie.per.mks"),
-        input_path=Path("/movies/sub.srt"),
+        output_path=out_sub,
+        input_path=in_sub,
         language_code="per",
         source="TinyMoviez",
         release_format="WEB-DL",
@@ -143,7 +146,7 @@ def test_resolve_tracks_and_build_mkvmerge_args() -> None:
     assert sub_argv == [
         "mkvmerge",
         "-o",
-        "/out/Movie.per.mks",
+        str(out_sub),
         "--language",
         "0:per",
         "--track-name",
@@ -154,7 +157,7 @@ def test_resolve_tracks_and_build_mkvmerge_args() -> None:
         "0:1",
         "--forced-display-flag",
         "0:0",
-        "/movies/sub.srt",
+        str(in_sub),
     ]
 
 

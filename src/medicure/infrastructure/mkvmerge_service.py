@@ -27,7 +27,7 @@ class SubprocessMkvMergeService:
                 f"Failed to execute {self._executable}: {exc}"
             ) from exc
 
-        if result.returncode != 0:
+        if result.returncode not in (0, 1):
             detail = (result.stderr or result.stdout).strip()
             raise MediaToolError(
                 f"mkvmerge exited with status {result.returncode}: {detail}"
