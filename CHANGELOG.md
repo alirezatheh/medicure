@@ -17,6 +17,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Replaced `os.system` string interpolation for `mkvmerge` with safe list-based `subprocess.run(..., shell=False)` argument vectors.
 - Replaced `tmdbsimple` global API key state with an injectable `httpx` TMDB v3 client.
 - Upgraded to native modern Typer `click_type` parameter parsing, removing the `typer_patch` site-packages mutation hack and `rich-click==1.5.2`.
+- Upgraded `.github/workflows/publish.yaml` to `alirezatheh/auto-bump-versions@v2`, `alirezatheh/pypi-auto-publish@v2`, and `alirezatheh/github-auto-publish@v2` with `[tool.bumpver]` in `pyproject.toml` and an upstream verification job.
 
 ### Fixed
 - Fixed CLI error exit codes that `rich-click` previously masked as exit code `0`.

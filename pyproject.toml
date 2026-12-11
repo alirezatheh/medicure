@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "medicure"
-version = "1.0.0"
+version = "0.3.0"
 description = "Cosmetic treatment for your media library: rename, reorder tracks, and normalize metadata for movies, TV shows, and subtitles."
 readme = "README.md"
 license = "MIT"
@@ -106,3 +106,17 @@ files = ["src/medicure"]
 [[tool.mypy.overrides]]
 module = ["inject", "inject.*", "pymediainfo"]
 ignore_missing_imports = true
+
+[tool.bumpver]
+current_version = "0.3.0"
+version_pattern = "MAJOR.MINOR.PATCH"
+commit = false
+
+[tool.bumpver.file_patterns]
+"pyproject.toml" = [
+    'current_version = "{version}"',
+    'version = "{version}"',
+]
+"src/medicure/version.py" = [
+    '__version__ = "{version}"',
+]
