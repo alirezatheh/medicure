@@ -1,13 +1,9 @@
 from collections.abc import Sequence
 from pathlib import Path
 
-import inject
-
 from medicure.application.commands import (
     TreatMediaCommand,
-    TreatMediaHandler,
     TreatSubtitleCommand,
-    TreatSubtitleHandler,
 )
 from medicure.di import DIContainer
 from medicure.domain.models import DubbingSupplier, TreatmentResult
@@ -58,8 +54,8 @@ class Medicure:
         Returns:
             ``TreatmentResult`` with paths to all generated ``.mkv`` files.
         """
-        handler = inject.instance(TreatMediaHandler)
-        return handler.handle(
+        mediator = DIContainer.get_mediator()
+        return mediator.execute_command(
             TreatMediaCommand(
                 tmdb_api_key=self._tmdb_api_key,
                 imdb_id=imdb_id,
@@ -98,8 +94,8 @@ class Medicure:
         Returns:
             ``TreatmentResult`` containing paths to all output subtitle files.
         """
-        handler = inject.instance(TreatSubtitleHandler)
-        return handler.handle(
+        mediator = DIContainer.get_mediator()
+        return mediator.execute_command(
             TreatSubtitleCommand(
                 tmdb_api_key=self._tmdb_api_key,
                 imdb_id=imdb_id,

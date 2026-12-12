@@ -120,15 +120,15 @@ medicure treat subtitle \
 ---
 
 ## Architecture
-`medicure` is structured with Clean Architecture, CQRS command/query handlers, and `inject`-based dependency injection:
+`medicure` is structured with Clean Architecture, CQRS commands/queries routed through an in-process `Mediator`, and `inject`-based dependency injection:
 
 ```text
 src/medicure/
 ├── domain/          # Models, exceptions, file/track matching, safe mkvmerge argv builders
-├── application/     # Ports (TMDB, MediaInfo, mkvmerge, config store) + CQRS handlers
+├── application/     # Ports (TMDB, MediaInfo, mkvmerge, config store), CQRS Mediator & handlers
 ├── infrastructure/  # httpx TMDB client, pymediainfo adapter, subprocess mkvmerge, JSON store
 ├── presentation/    # Public Medicure facade and native Typer CLI
-└── di.py            # inject DI container
+└── di.py            # inject DI container and Mediator wiring
 ```
 
 ---

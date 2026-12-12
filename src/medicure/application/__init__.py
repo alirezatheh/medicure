@@ -8,6 +8,13 @@ from medicure.application.commands import (
     TreatSubtitleCommand,
     TreatSubtitleHandler,
 )
+from medicure.application.mediator import (
+    Command,
+    CommandHandler,
+    Mediator,
+    Query,
+    QueryHandler,
+)
 from medicure.application.ports import (
     ConfigStorePort,
     MediaProbePort,
@@ -22,13 +29,18 @@ from medicure.application.queries import (
 )
 
 __all__ = [
+    "Command",
+    "CommandHandler",
     "ConfigStorePort",
     "LoadCollectionInfoHandler",
     "LoadCollectionInfoQuery",
     "LoadTmdbInfoHandler",
     "LoadTmdbInfoQuery",
     "MediaProbePort",
+    "Mediator",
     "MkvMergePort",
+    "Query",
+    "QueryHandler",
     "SaveCollectionInfoCommand",
     "SaveCollectionInfoHandler",
     "SaveTmdbInfoCommand",

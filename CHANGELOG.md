@@ -9,7 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
-- Rebuilt `medicure` under `src/medicure/` using Clean Architecture, CQRS handlers, and `inject`-based dependency injection.
+- Rebuilt `medicure` under `src/medicure/` using Clean Architecture, CQRS commands/queries routed through an in-process `Mediator`, and `inject`-based dependency injection.
 - Added typed domain exceptions (`MedicureError`, `ValidationError`, `TmdbError`, `MediaToolError`, `ConfigError`), immutable track resolution, and `TreatmentResult` return values.
 - Added social preview banner (`docs/assets/social-preview.png`), `pyproject.toml` (`hatchling`), `.python-version` (`3.14`), `CONTRIBUTING.md`, `SECURITY.md`, strict `mypy`, `bandit`, `detect-secrets`, pre-commit hooks, and cross-OS GitHub Actions CI across Python 3.11–3.14 with 100% line and branch coverage.
 

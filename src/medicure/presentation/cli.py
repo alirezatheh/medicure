@@ -1,26 +1,22 @@
 from pathlib import Path
 from typing import Annotated
 
-import inject
 import typer
 
 from medicure.application.commands import (
     SaveCollectionInfoCommand,
-    SaveCollectionInfoHandler,
     SaveTmdbInfoCommand,
-    SaveTmdbInfoHandler,
+    TreatMediaCommand,
+    TreatSubtitleCommand,
 )
 from medicure.application.queries import (
-    LoadCollectionInfoHandler,
     LoadCollectionInfoQuery,
-    LoadTmdbInfoHandler,
     LoadTmdbInfoQuery,
 )
 from medicure.di import DIContainer
 from medicure.domain.exceptions import MedicureError
 from medicure.domain.models import DubbingSupplier
 from medicure.presentation.cli_types import parse_data_list, parse_string_list
-from medicure.presentation.facade import Medicure
 from medicure.version import __version__
 
 app = typer.Typer(
@@ -64,11 +60,9 @@ def save_tmdb_info(
     api_key: Annotated[str, typer.Argument(help="Your TMDB v3 API key.")],
 ) -> None:
     """Save the TMDB API key in the local configuration directory."""
-    DIContainer.configure()
+    mediator = DIContainer.get_mediator()
     try:
-        inject.instance(SaveTmdbInfoHandler).handle(
-            SaveTmdbInfoCommand(api_key=api_key)
-        )
+        mediator.execute_command(SaveTmdbInfoCommand(api_key=api_key))
     except MedicureError as exc:
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(code=1) from exc
@@ -101,9 +95,9 @@ def save_collection_info(
     ] = None,
 ) -> None:
     """Save movies and TV shows library paths in local configuration."""
-    DIContainer.configure()
+    mediator = DIContainer.get_mediator()
     try:
-        inject.instance(SaveCollectionInfoHandler).handle(
+        mediator.execute_command(
             SaveCollectionInfoCommand(
                 movies_directory=movies_directory,
                 tvshows_directory=tvshows_directory,
@@ -150,25 +144,23 @@ def treat_media(
     """Rename, reorder tracks, and normalize metadata for media files."""
     patterns = parse_string_list(file_search_patterns)
     suppliers = parse_data_list(dubbing_suppliers, DubbingSupplier)
-    DIContainer.configure()
+    mediator = DIContainer.get_mediator()
     try:
-        api_key = inject.instance(LoadTmdbInfoHandler).handle(LoadTmdbInfoQuery())
-        collection = inject.instance(LoadCollectionInfoHandler).handle(
-            LoadCollectionInfoQuery()
-        )
-        facade = Medicure(
-            tmdb_api_key=api_key,
-            movies_directory=collection.movies_directory,
-            tvshows_directory=collection.tvshows_directory,
-        )
-        result = facade.treat_media(
-            imdb_id=imdb_id,
-            file_search_patterns=patterns,
-            video_language_code=video_language_code,
-            video_source=video_source,
-            video_release_format=video_release_format,
-            dubbing_suppliers=suppliers,
-            season_number=season_number,
+        api_key = mediator.execute_query(LoadTmdbInfoQuery())
+        collection = mediator.execute_query(LoadCollectionInfoQuery())
+        result = mediator.execute_command(
+            TreatMediaCommand(
+                tmdb_api_key=api_key,
+                imdb_id=imdb_id,
+                file_search_patterns=tuple(patterns),
+                video_language_code=video_language_code,
+                video_source=video_source,
+                video_release_format=video_release_format,
+                dubbing_suppliers=tuple(suppliers),
+                movies_directory=collection.movies_directory,
+                tvshows_directory=collection.tvshows_directory,
+                season_number=season_number,
+            )
         )
     except MedicureError as exc:
         typer.echo(f"Error: {exc}", err=True)
@@ -214,25 +206,23 @@ def treat_subtitle(
 ) -> None:
     """Rename standalone subtitle files or wrap them into ``.mks`` files."""
     patterns = parse_string_list(file_search_patterns)
-    DIContainer.configure()
+    mediator = DIContainer.get_mediator()
     try:
-        api_key = inject.instance(LoadTmdbInfoHandler).handle(LoadTmdbInfoQuery())
-        collection = inject.instance(LoadCollectionInfoHandler).handle(
-            LoadCollectionInfoQuery()
-        )
-        facade = Medicure(
-            tmdb_api_key=api_key,
-            movies_directory=collection.movies_directory,
-            tvshows_directory=collection.tvshows_directory,
-        )
-        result = facade.treat_subtitle(
-            imdb_id=imdb_id,
-            file_search_patterns=patterns,
-            language_code=language_code,
-            source=source,
-            release_format=release_format,
-            include_full_information=include_full_information,
-            season_number=season_number,
+        api_key = mediator.execute_query(LoadTmdbInfoQuery())
+        collection = mediator.execute_query(LoadCollectionInfoQuery())
+        result = mediator.execute_command(
+            TreatSubtitleCommand(
+                tmdb_api_key=api_key,
+                imdb_id=imdb_id,
+                file_search_patterns=tuple(patterns),
+                language_code=language_code,
+                source=source,
+                release_format=release_format,
+                include_full_information=include_full_information,
+                movies_directory=collection.movies_directory,
+                tvshows_directory=collection.tvshows_directory,
+                season_number=season_number,
+            )
         )
     except MedicureError as exc:
         typer.echo(f"Error: {exc}", err=True)

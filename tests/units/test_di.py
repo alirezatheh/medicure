@@ -1,5 +1,6 @@
 import inject
 
+from medicure.application.mediator import Mediator
 from medicure.application.ports import MkvMergePort, TmdbPort
 from medicure.di import DIContainer
 from medicure.domain.services import MediaDomainService
@@ -14,8 +15,10 @@ def test_di_container_configure_reset_and_override() -> None:
     """Verify default bindings, idempotent configure, reset, and overrides."""
     assert DIContainer.is_configured() is False
 
-    DIContainer.configure()
+    mediator = DIContainer.get_mediator()
     assert DIContainer.is_configured() is True
+    assert isinstance(mediator, Mediator)
+    assert DIContainer.get_mediator() is mediator
     assert isinstance(inject.instance(MediaDomainService), MediaDomainService)
     assert inject.instance(TmdbPort) is not None
 
@@ -28,6 +31,7 @@ def test_di_container_configure_reset_and_override() -> None:
         clear=True,
     )
     assert inject.instance(MkvMergePort) is dummy
+    assert isinstance(DIContainer.get_mediator(), Mediator)
 
     DIContainer.reset()
     assert DIContainer.is_configured() is False

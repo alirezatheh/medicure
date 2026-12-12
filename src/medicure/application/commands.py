@@ -5,6 +5,7 @@ from pathlib import Path
 
 import inject
 
+from medicure.application.mediator import Command, CommandHandler
 from medicure.application.ports import (
     ConfigStorePort,
     MediaProbePort,
@@ -33,7 +34,7 @@ def _ensure_destination_directory(source_directory: Path) -> Path:
 
 
 @dataclass(frozen=True)
-class TreatMediaCommand:
+class TreatMediaCommand(Command[TreatmentResult]):
     """Command to rename, reorder tracks, and tag a movie or TV season."""
 
     tmdb_api_key: str
@@ -48,7 +49,7 @@ class TreatMediaCommand:
     season_number: int | None = None
 
 
-class TreatMediaHandler:
+class TreatMediaHandler(CommandHandler[TreatMediaCommand, TreatmentResult]):
     """Handle media muxing for movies and TV show seasons."""
 
     @inject.autoparams()
@@ -165,7 +166,7 @@ class TreatMediaHandler:
 
 
 @dataclass(frozen=True)
-class TreatSubtitleCommand:
+class TreatSubtitleCommand(Command[TreatmentResult]):
     """Command to rename or convert standalone subtitle files."""
 
     tmdb_api_key: str
@@ -180,7 +181,7 @@ class TreatSubtitleCommand:
     season_number: int | None = None
 
 
-class TreatSubtitleHandler:
+class TreatSubtitleHandler(CommandHandler[TreatSubtitleCommand, TreatmentResult]):
     """Handle standalone subtitle renaming and ``.mks`` conversion."""
 
     @inject.autoparams()
@@ -311,13 +312,13 @@ class TreatSubtitleHandler:
 
 
 @dataclass(frozen=True)
-class SaveTmdbInfoCommand:
+class SaveTmdbInfoCommand(Command[Path]):
     """Command to persist a TMDB API key."""
 
     api_key: str
 
 
-class SaveTmdbInfoHandler:
+class SaveTmdbInfoHandler(CommandHandler[SaveTmdbInfoCommand, Path]):
     """Persist TMDB API credentials using the configured store."""
 
     @inject.autoparams()
@@ -332,14 +333,14 @@ class SaveTmdbInfoHandler:
 
 
 @dataclass(frozen=True)
-class SaveCollectionInfoCommand:
+class SaveCollectionInfoCommand(Command[Path]):
     """Command to persist movies and TV shows library paths."""
 
     movies_directory: Path | None = None
     tvshows_directory: Path | None = None
 
 
-class SaveCollectionInfoHandler:
+class SaveCollectionInfoHandler(CommandHandler[SaveCollectionInfoCommand, Path]):
     """Persist library directories using the configured store."""
 
     @inject.autoparams()
