@@ -2,16 +2,17 @@ from dataclasses import dataclass
 
 import inject
 
-from medicure.application.mediator import Query, QueryHandler
+from medicure.application.mediator import Mediator, QueryHandler
 from medicure.application.ports import ConfigStorePort
 from medicure.domain.models import CollectionConfig
 
 
 @dataclass(frozen=True)
-class LoadTmdbInfoQuery(Query[str]):
+class LoadTmdbInfoQuery:
     """Query to retrieve the saved TMDB API key."""
 
 
+@Mediator.register
 class LoadTmdbInfoHandler(QueryHandler[LoadTmdbInfoQuery, str]):
     """Load persisted TMDB credentials from the configuration store."""
 
@@ -26,10 +27,11 @@ class LoadTmdbInfoHandler(QueryHandler[LoadTmdbInfoQuery, str]):
 
 
 @dataclass(frozen=True)
-class LoadCollectionInfoQuery(Query[CollectionConfig]):
+class LoadCollectionInfoQuery:
     """Query to retrieve the saved media library directories."""
 
 
+@Mediator.register
 class LoadCollectionInfoHandler(
     QueryHandler[LoadCollectionInfoQuery, CollectionConfig]
 ):

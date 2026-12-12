@@ -5,6 +5,7 @@ from medicure.application.commands import (
     TreatMediaCommand,
     TreatSubtitleCommand,
 )
+from medicure.application.mediator import Mediator, ensure_handlers_registered
 from medicure.di import DIContainer
 from medicure.domain.models import DubbingSupplier, TreatmentResult
 
@@ -54,8 +55,8 @@ class Medicure:
         Returns:
             ``TreatmentResult`` with paths to all generated ``.mkv`` files.
         """
-        mediator = DIContainer.get_mediator()
-        return mediator.execute_command(
+        ensure_handlers_registered()
+        result: TreatmentResult = Mediator.send(
             TreatMediaCommand(
                 tmdb_api_key=self._tmdb_api_key,
                 imdb_id=imdb_id,
@@ -69,6 +70,7 @@ class Medicure:
                 season_number=season_number,
             )
         )
+        return result
 
     def treat_subtitle(
         self,
@@ -94,8 +96,8 @@ class Medicure:
         Returns:
             ``TreatmentResult`` containing paths to all output subtitle files.
         """
-        mediator = DIContainer.get_mediator()
-        return mediator.execute_command(
+        ensure_handlers_registered()
+        result: TreatmentResult = Mediator.send(
             TreatSubtitleCommand(
                 tmdb_api_key=self._tmdb_api_key,
                 imdb_id=imdb_id,
@@ -109,3 +111,4 @@ class Medicure:
                 season_number=season_number,
             )
         )
+        return result

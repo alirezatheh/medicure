@@ -9,11 +9,14 @@ from medicure.application.commands import (
     TreatSubtitleHandler,
 )
 from medicure.application.mediator import (
-    Command,
     CommandHandler,
+    HandlerNotFoundError,
+    InvalidHandlerError,
+    InvalidRequestError,
     Mediator,
-    Query,
     QueryHandler,
+    ensure_handlers_registered,
+    register_handlers,
 )
 from medicure.application.ports import (
     ConfigStorePort,
@@ -29,9 +32,11 @@ from medicure.application.queries import (
 )
 
 __all__ = [
-    "Command",
     "CommandHandler",
     "ConfigStorePort",
+    "HandlerNotFoundError",
+    "InvalidHandlerError",
+    "InvalidRequestError",
     "LoadCollectionInfoHandler",
     "LoadCollectionInfoQuery",
     "LoadTmdbInfoHandler",
@@ -39,7 +44,6 @@ __all__ = [
     "MediaProbePort",
     "Mediator",
     "MkvMergePort",
-    "Query",
     "QueryHandler",
     "SaveCollectionInfoCommand",
     "SaveCollectionInfoHandler",
@@ -50,4 +54,6 @@ __all__ = [
     "TreatMediaHandler",
     "TreatSubtitleCommand",
     "TreatSubtitleHandler",
+    "ensure_handlers_registered",
+    "register_handlers",
 ]

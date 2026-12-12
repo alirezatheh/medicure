@@ -128,7 +128,7 @@ src/medicure/
 ├── application/     # Ports (TMDB, MediaInfo, mkvmerge, config store), CQRS Mediator & handlers
 ├── infrastructure/  # httpx TMDB client, pymediainfo adapter, subprocess mkvmerge, JSON store
 ├── presentation/    # Public Medicure facade and native Typer CLI
-└── di.py            # inject DI container and Mediator wiring
+└── di.py            # inject DI container
 ```
 
 ---

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import inject
 
-from medicure.application.mediator import Command, CommandHandler
+from medicure.application.mediator import CommandHandler, Mediator
 from medicure.application.ports import (
     ConfigStorePort,
     MediaProbePort,
@@ -34,7 +34,7 @@ def _ensure_destination_directory(source_directory: Path) -> Path:
 
 
 @dataclass(frozen=True)
-class TreatMediaCommand(Command[TreatmentResult]):
+class TreatMediaCommand:
     """Command to rename, reorder tracks, and tag a movie or TV season."""
 
     tmdb_api_key: str
@@ -49,6 +49,7 @@ class TreatMediaCommand(Command[TreatmentResult]):
     season_number: int | None = None
 
 
+@Mediator.register
 class TreatMediaHandler(CommandHandler[TreatMediaCommand, TreatmentResult]):
     """Handle media muxing for movies and TV show seasons."""
 
@@ -166,7 +167,7 @@ class TreatMediaHandler(CommandHandler[TreatMediaCommand, TreatmentResult]):
 
 
 @dataclass(frozen=True)
-class TreatSubtitleCommand(Command[TreatmentResult]):
+class TreatSubtitleCommand:
     """Command to rename or convert standalone subtitle files."""
 
     tmdb_api_key: str
@@ -181,6 +182,7 @@ class TreatSubtitleCommand(Command[TreatmentResult]):
     season_number: int | None = None
 
 
+@Mediator.register
 class TreatSubtitleHandler(CommandHandler[TreatSubtitleCommand, TreatmentResult]):
     """Handle standalone subtitle renaming and ``.mks`` conversion."""
 
@@ -312,12 +314,13 @@ class TreatSubtitleHandler(CommandHandler[TreatSubtitleCommand, TreatmentResult]
 
 
 @dataclass(frozen=True)
-class SaveTmdbInfoCommand(Command[Path]):
+class SaveTmdbInfoCommand:
     """Command to persist a TMDB API key."""
 
     api_key: str
 
 
+@Mediator.register
 class SaveTmdbInfoHandler(CommandHandler[SaveTmdbInfoCommand, Path]):
     """Persist TMDB API credentials using the configured store."""
 
@@ -333,13 +336,14 @@ class SaveTmdbInfoHandler(CommandHandler[SaveTmdbInfoCommand, Path]):
 
 
 @dataclass(frozen=True)
-class SaveCollectionInfoCommand(Command[Path]):
+class SaveCollectionInfoCommand:
     """Command to persist movies and TV shows library paths."""
 
     movies_directory: Path | None = None
     tvshows_directory: Path | None = None
 
 
+@Mediator.register
 class SaveCollectionInfoHandler(CommandHandler[SaveCollectionInfoCommand, Path]):
     """Persist library directories using the configured store."""
 
