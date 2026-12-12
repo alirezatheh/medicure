@@ -8,6 +8,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-12
+
 ### Changed
 - Updated `README.md` badges to use the dynamic PyPI Python versions badge, add the Codecov badge, remove the MIT license badge, and use absolute GitHub URLs for PyPI rendering.
 - Added push-to-`main` Codecov coverage upload to `.github/workflows/ci.yml`.
@@ -123,7 +125,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - First version of CLI added
 
 
-[Unreleased]: https://github.com/alirezatheh/medicure/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/alirezatheh/medicure/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/alirezatheh/medicure/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/alirezatheh/medicure/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/alirezatheh/medicure/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/alirezatheh/medicure/compare/v0.1.5...v0.2.0
