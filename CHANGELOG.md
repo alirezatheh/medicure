@@ -8,6 +8,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-12
+
 ### Added
 - Rebuilt `medicure` under `src/medicure/` using Clean Architecture, CQRS commands/queries routed through an in-process `Mediator`, and `inject`-based dependency injection.
 - Added typed domain exceptions (`MedicureError`, `ValidationError`, `TmdbError`, `MediaToolError`, `ConfigError`), immutable track resolution, and `TreatmentResult` return values.
@@ -114,7 +116,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - First version of CLI added
 
 
-[Unreleased]: https://github.com/alirezatheh/medicure/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/alirezatheh/medicure/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/alirezatheh/medicure/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/alirezatheh/medicure/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/alirezatheh/medicure/compare/v0.1.5...v0.2.0
 [0.1.5]: https://github.com/alirezatheh/medicure/compare/v0.0.4...v0.1.5
