@@ -8,6 +8,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- Updated `README.md` badges to use the dynamic PyPI Python versions badge, add the Codecov badge, remove the MIT license badge, and use absolute GitHub URLs for PyPI rendering.
+- Added push-to-`main` Codecov coverage upload to `.github/workflows/ci.yml`.
+
+### Fixed
+- Fixed Sphinx Read the Docs builds by adding the repository root to `sys.path` in `docs/conf.py` so `docs.typer_ext` resolves cleanly.
+
 ## [0.4.0] - 2026-12-12
 
 ### Added

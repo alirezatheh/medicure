@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/social-preview.png" alt="medicure — Cosmetic treatment for your media library" width="100%" />
+  <img src="https://raw.githubusercontent.com/alirezatheh/medicure/main/docs/assets/social-preview.png" alt="medicure — Cosmetic treatment for your media library" width="100%" />
 </p>
 
 <h1 align="center">medicure</h1>
@@ -10,10 +10,10 @@
 
 <p align="center">
   <a href="https://github.com/alirezatheh/medicure/actions/workflows/ci.yml"><img src="https://github.com/alirezatheh/medicure/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://pypi.org/project/medicure"><img src="https://img.shields.io/pypi/v/medicure" alt="PyPI Version" /></a>
-  <img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776ab?logo=python&logoColor=white" alt="Python 3.11-3.14" />
-  <a href="https://medicure.readthedocs.io/en/stable/"><img src="https://readthedocs.org/projects/medicure/badge/?version=stable" alt="Documentation" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" /></a>
+  <a href="https://codecov.io/gh/alirezatheh/medicure"><img src="https://codecov.io/gh/alirezatheh/medicure/branch/main/graph/badge.svg" alt="codecov" /></a>
+  <a href="https://pypi.org/project/medicure/"><img src="https://img.shields.io/pypi/v/medicure" alt="PyPI Version" /></a>
+  <a href="https://pypi.org/project/medicure/"><img src="https://img.shields.io/pypi/pyversions/medicure" alt="Python Versions" /></a>
+  <a href="https://medicure.readthedocs.io/en/stable/?badge=stable"><img src="https://readthedocs.org/projects/medicure/badge/?version=stable" alt="Documentation Status" /></a>
 </p>
 
 *Medicure* (*media* + Latin *cura*, "care") provides both a Python library and a Typer CLI to fetch canonical titles from TMDB, inspect tracks via MediaInfo, reorder and tag video/audio/subtitle streams safely via `mkvmerge` without shell interpolation, and output clean library files into `<folder> Edited/`.
@@ -134,4 +134,4 @@ src/medicure/
 ---
 
 ## Documentation & License
-Full tutorials and reference docs live on [Read the Docs](https://medicure.readthedocs.io/en/stable/). Licensed under the [MIT License](LICENSE).
+Full tutorials and reference docs live on [Read the Docs](https://medicure.readthedocs.io/en/stable/). Licensed under the [MIT License](https://github.com/alirezatheh/medicure/blob/main/LICENSE).
