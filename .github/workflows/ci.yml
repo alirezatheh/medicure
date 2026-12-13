@@ -67,7 +67,7 @@ jobs:
           && github.ref == 'refs/heads/main'
           && runner.os == 'Linux'
           && matrix.python-version == '3.14'
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           files: ./coverage.xml
           token: ${{ secrets.CODECOV_TOKEN }}
