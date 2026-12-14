@@ -161,13 +161,11 @@ def test_cli_end_to_end_with_local_tmdb_server_and_fixture_data(
             "eng",
             "PSA",
             "WEB-DL",
-            json.dumps(
-                [
-                    ["original", 0, "eng", "eng", "eng"],
-                    ["TinyMoviez", 1, "per", None, None, r"TinyMoviez\.co"],
-                    ["TinyMoviez", 2, "per"],
-                ]
-            ),
+            json.dumps([
+                ["original", 0, "eng", "eng", "eng"],
+                ["TinyMoviez", 1, "per", None, None, r"TinyMoviez\.co"],
+                ["TinyMoviez", 2, "per"],
+            ]),
             "6",
         ],
     )

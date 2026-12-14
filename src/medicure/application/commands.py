@@ -134,9 +134,10 @@ class TreatMediaHandler(CommandHandler[TreatMediaCommand, TreatmentResult]):
         for episode in season.episodes:
             if episode.episode_number not in season_files:
                 continue
-            output_path = (
-                destination
-                / f"{season.show_name} - S{season.season_number:02d}E{episode.episode_number:02d} - {episode.name}.mkv"
+            output_path = destination / (
+                f"{season.show_name} -"
+                f" S{season.season_number:02d}E{episode.episode_number:02d} -"
+                f" {episode.name}.mkv"
             )
             self._mux_files(command, season_files[episode.episode_number], output_path)
             outputs.append(output_path)
@@ -275,9 +276,10 @@ class TreatSubtitleHandler(CommandHandler[TreatSubtitleCommand, TreatmentResult]
         for episode in season.episodes:
             if episode.episode_number not in season_files:
                 continue
-            output_stem = (
-                destination
-                / f"{season.show_name} - S{season.season_number:02d}E{episode.episode_number:02d} - {episode.name}.{command.language_code}"
+            output_stem = destination / (
+                f"{season.show_name} -"
+                f" S{season.season_number:02d}E{episode.episode_number:02d} -"
+                f" {episode.name}.{command.language_code}"
             )
             outputs.extend(
                 self._emit_subtitles(
