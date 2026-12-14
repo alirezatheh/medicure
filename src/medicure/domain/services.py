@@ -219,18 +219,16 @@ class MediaDomainService:
 
             if file_info.id == 0:
                 vid = resolved.video_track_id
-                argv.extend(
-                    [
-                        "--language",
-                        f"{vid}:{video_language_code}",
-                        "--default-track-flag",
-                        f"{vid}:1",
-                        "--forced-display-flag",
-                        f"{vid}:0",
-                        "--track-name",
-                        f"{vid}:{video_source} {video_release_format}",
-                    ]
-                )
+                argv.extend([
+                    "--language",
+                    f"{vid}:{video_language_code}",
+                    "--default-track-flag",
+                    f"{vid}:1",
+                    "--forced-display-flag",
+                    f"{vid}:0",
+                    "--track-name",
+                    f"{vid}:{video_source} {video_release_format}",
+                ])
 
             for supplier, matched in zip(dubbing_suppliers, resolved.supplier_tracks):
                 if supplier.file_id != file_info.id:
@@ -261,12 +259,10 @@ class MediaDomainService:
                 argv.append("--no-audio")
 
             if subtitle_ids:
-                argv.extend(
-                    [
-                        "--subtitle-tracks",
-                        ",".join(str(t) for t in subtitle_ids),
-                    ]
-                )
+                argv.extend([
+                    "--subtitle-tracks",
+                    ",".join(str(t) for t in subtitle_ids),
+                ])
             else:
                 argv.append("--no-subtitles")
 
@@ -299,18 +295,16 @@ class MediaDomainService:
         is_default: bool,
     ) -> None:
         """Append language, default/forced flags, and track name arguments."""
-        argv.extend(
-            [
-                "--language",
-                f"{track_id}:{language_code}",
-                "--default-track-flag",
-                f"{track_id}:{1 if is_default else 0}",
-                "--forced-display-flag",
-                f"{track_id}:0",
-                "--track-name",
-                f"{track_id}:{track_name}",
-            ]
-        )
+        argv.extend([
+            "--language",
+            f"{track_id}:{language_code}",
+            "--default-track-flag",
+            f"{track_id}:{1 if is_default else 0}",
+            "--forced-display-flag",
+            f"{track_id}:0",
+            "--track-name",
+            f"{track_id}:{track_name}",
+        ])
 
     @staticmethod
     def build_subtitle_mkvmerge_args(
